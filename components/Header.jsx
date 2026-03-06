@@ -38,7 +38,7 @@ const Header = ({ toggleSidebar, pageTitle }) => {
     const userName = userRole === 'admin' ? 'Admin' : `${user?.firstName} ${user?.lastName}`;
 
     return (
-        <header className="flex items-center justify-between px-6 py-3 bg-white border-b-2 border-gray-200 shadow-sm">
+        <header className="flex items-center justify-between px-6 py-4 bg-white border-b border-gray-100 shadow-sm z-10 sticky top-0">
             <div className="flex items-center">
                 <button onClick={toggleSidebar} className="text-gray-500 focus:outline-none lg:hidden">
                     <MenuIcon />
@@ -49,15 +49,15 @@ const Header = ({ toggleSidebar, pageTitle }) => {
             </div>
 
             <div className="flex items-center">
-                <div className="relative">
+                <div className="relative hidden sm:block">
                     <input
-                        className="w-full sm:w-64 md:w-80 px-4 py-2 text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full sm:w-64 md:w-80 pl-10 pr-4 py-2 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
                         type="text"
-                        placeholder="Search..."
+                        placeholder="Search records, users, and resources..."
                     />
-                    <button className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-700">
-                        <SearchIcon className="w-5 h-5" />
-                    </button>
+                    <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                        <SearchIcon className="w-5 h-5 pointer-events-none" />
+                    </div>
                 </div>
 
                 {userRole === 'admin' && (
@@ -97,9 +97,13 @@ const Header = ({ toggleSidebar, pageTitle }) => {
                         <ChevronDownIcon className="w-5 h-5 text-gray-600" />
                     </button>
                     {userDropdownOpen && (
-                        <div className="absolute right-0 mt-2 w-48 bg-white rounded-md overflow-hidden shadow-xl z-10">
-                            {userRole === 'user' && <Link to="/profile" className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white">Edit Profile</Link>}
-                            <button onClick={handleLogout} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-500 hover:text-white">Sign Out</button>
+                        <div className="absolute right-0 mt-3 w-48 bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 z-50 transform opacity-100 scale-100 transition-all origin-top-right">
+                            <div className="px-4 py-3 border-b border-gray-100 bg-gray-50">
+                                <p className="text-sm font-medium text-gray-900 truncate">{userName}</p>
+                                <p className="text-xs text-gray-500 truncate">{userRole === 'admin' ? 'Administrator' : 'User'}</p>
+                            </div>
+                            {userRole === 'user' && <Link to="/profile" className="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">Edit Profile</Link>}
+                            <button onClick={handleLogout} className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors">Sign Out</button>
                         </div>
                     )}
                 </div>

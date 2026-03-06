@@ -1,15 +1,14 @@
-
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { HomeIcon, DashboardIcon, FormIcon, ViewIcon, ApplicationIcon, ReportIcon, ChevronDownIcon, UserGroupIcon, DonateIcon } from './icons';
+import { HomeIcon, DashboardIcon, FormIcon, ViewIcon, ApplicationIcon, ReportIcon, ChevronDownIcon, UserGroupIcon, DonateIcon, SearchIcon } from './icons';
 
 const Sidebar = ({ isOpen }) => {
     const { role: userRole } = useAuth();
     const [appMenuOpen, setAppMenuOpen] = useState(true);
 
-    const commonClasses = "flex items-center px-6 py-3 text-gray-200 hover:bg-gray-700 hover:text-white transition-colors duration-200";
-    const activeClassName = "bg-gray-700 text-white";
+    const commonClasses = "flex items-center px-6 py-3 text-gray-600 hover:bg-brand-50 hover:text-brand-600 transition-colors duration-200 border-l-4 border-transparent hover:border-brand-500 font-medium";
+    const activeClassName = "bg-brand-50 text-brand-700 border-brand-500";
 
     const userLinks = [
         { to: "/dashboard", icon: <DashboardIcon className="w-5 h-5" />, text: "Dashboard" },
@@ -26,13 +25,13 @@ const Sidebar = ({ isOpen }) => {
     ];
 
     return (
-        <aside className={`flex-shrink-0 ${isOpen ? 'w-64' : 'w-0'} lg:w-64 bg-[#2d3748] flex flex-col transition-width duration-300 overflow-hidden`}>
-            <div className="flex items-center justify-center h-20 border-b border-gray-700">
+        <aside className={`flex-shrink-0 ${isOpen ? 'w-64' : 'w-0'} lg:w-64 bg-white border-r border-gray-200 flex flex-col transition-all duration-300 overflow-hidden shadow-sm z-20`}>
+            <div className="flex items-center justify-center h-20 border-b border-gray-100 bg-brand-50">
                 <Link to="/">
-                    <h1 className="text-white text-2xl font-bold whitespace-nowrap">PCM Portal</h1>
+                    <h1 className="text-brand-700 text-2xl font-bold whitespace-nowrap tracking-wide">PCM Portal</h1>
                 </Link>
             </div>
-            <nav className="flex-1 px-2 py-4 space-y-2">
+            <nav className="flex-1 px-0 py-4 space-y-1 overflow-y-auto">
                 <NavLink to={userRole === 'admin' ? '/admin/dashboard' : '/dashboard'} className={({ isActive }) => `${commonClasses} ${isActive ? activeClassName : ''}`}>
                     <HomeIcon className="w-5 h-5" />
                     <span className="mx-4 font-medium">Home</span>
@@ -60,9 +59,9 @@ const Sidebar = ({ isOpen }) => {
                                 <ChevronDownIcon className={`w-5 h-5 transition-transform ${appMenuOpen ? 'rotate-180' : ''}`} />
                             </button>
                             {appMenuOpen && (
-                                <div className="ml-8 mt-2 space-y-2">
+                                <div className="ml-8 mt-1 mb-2 space-y-1">
                                     {appSubLinks.map(link => (
-                                        <NavLink key={link.to} to={link.to} className={({ isActive }) => `block px-4 py-2 text-sm rounded-md text-gray-300 hover:bg-gray-700 hover:text-white ${isActive ? 'text-orange-400 font-semibold' : ''}`}>{link.text}</NavLink>
+                                        <NavLink key={link.to} to={link.to} className={({ isActive }) => `block px-4 py-2 text-sm rounded-md text-gray-500 hover:bg-gray-50 hover:text-brand-600 transition-colors ${isActive ? 'text-brand-600 font-semibold bg-brand-50' : ''}`}>{link.text}</NavLink>
                                     ))}
                                 </div>
                             )}

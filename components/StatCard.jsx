@@ -15,17 +15,17 @@ const StatCard = ({ title, value, color, chartData }) => {
     const selectedColor = colorMap[color];
 
     return (
-        <div className="bg-white p-6 rounded-lg shadow-md flex flex-col">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col hover:shadow-md transition-shadow duration-300">
             <div className="flex justify-between items-start">
                 <div>
-                    <p className={`text-sm font-medium ${selectedColor.text}`}>{title}</p>
-                    <p className="text-3xl font-bold text-gray-800 mt-1">{value}</p>
+                    <p className={`text-xs font-bold uppercase tracking-wider ${selectedColor.text}`}>{title}</p>
+                    <p className="text-4xl font-extrabold text-gray-800 mt-2">{value}</p>
                 </div>
-                <button className="text-gray-400 hover:text-gray-600">
+                <button className="text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100 transition-colors">
                     <DotsVerticalIcon />
                 </button>
             </div>
-            <div className="flex-grow mt-4 h-20 -mb-6 -mx-6">
+            <div className="flex-grow mt-4 h-20 -mb-6 -mx-6 overflow-hidden rounded-b-2xl">
                 <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={chartData} margin={{ top: 5, right: 0, left: 0, bottom: 0 }}>
                         <defs>

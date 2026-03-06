@@ -28,50 +28,53 @@ const UserLoginPage = () => {
 
     return (
         <AuthLayout title="User Login" subtitle="Welcome to User panel!">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6">SIGN IN</h2>
-            {error && <p className="text-red-500 mb-4 bg-red-50 p-2 rounded">{error}</p>}
+            <h2 className="text-3xl font-extrabold text-gray-900 mb-8 tracking-tight">Sign in to your account</h2>
+            {error && <p className="text-red-600 mb-6 bg-red-50 p-4 rounded-xl border border-red-100 text-sm font-medium">{error}</p>}
             <form onSubmit={handleSubmit}>
-                <div className="mb-4">
-                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">
-                        Email:
+                <div className="mb-5">
+                    <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="email">
+                        Email Address
                     </label>
                     <input
                         id="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full p-2.5 bg-white border border-gray-300 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Your email address"
+                        className="w-full p-3 bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 transition-colors"
+                        placeholder="you@example.com"
                         required
                     />
                 </div>
-                <div className="mb-4">
-                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
-                        Password:
+                <div className="mb-6">
+                    <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="password">
+                        Password
                     </label>
                     <input
                         id="password"
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full p-2.5 bg-white border border-gray-300 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Password"
+                        className="w-full p-3 bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 transition-colors"
+                        placeholder="••••••••"
                         required
                     />
                 </div>
-                <Link to="/reset-password" className="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 mb-6 block">
-                    Forgot password?
-                </Link>
+                <div className="flex items-center justify-between mb-8">
+                    <Link to="/reset-password" className="font-medium text-sm text-brand-600 hover:text-brand-500 transition-colors">
+                        Forgot password?
+                    </Link>
+                </div>
                 <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-[#E2A051] hover:bg-[#ca9045] disabled:bg-gray-400 text-white font-bold py-3 px-4 rounded focus:outline-none transition-colors"
+                    className="w-full bg-brand-600 hover:bg-brand-700 disabled:bg-brand-400 text-white font-bold py-3.5 px-4 rounded-xl focus:outline-none focus:ring-4 focus:ring-brand-100 transition-all shadow-md hover:shadow-lg"
                 >
-                    {loading ? 'Signing in...' : 'Sign In'}
+                    {loading ? 'Signing in...' : 'Sign in'}
                 </button>
-                <p className="text-center mt-6">
-                    <Link to="/register" className="font-bold text-sm text-blue-500 hover:text-blue-800">
-                        Don't have an account? Register
+                <p className="text-center mt-8 text-gray-600 text-sm">
+                    Don't have an account?{' '}
+                    <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-500 transition-colors">
+                        Create an account
                     </Link>
                 </p>
             </form>

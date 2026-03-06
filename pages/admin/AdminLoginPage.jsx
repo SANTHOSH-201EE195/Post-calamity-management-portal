@@ -28,49 +28,49 @@ const AdminLoginPage = () => {
 
     return (
         <AuthLayout title="Admin Login" subtitle="Welcome to Admin portal!">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6">ADMIN SIGN IN</h2>
-            {error && <p className="text-red-500 mb-4 bg-red-50 p-2 rounded">{error}</p>}
+            <h2 className="text-3xl font-extrabold text-gray-900 mb-8 tracking-tight">Admin Sign in</h2>
+            {error && <p className="text-red-600 mb-6 bg-red-50 p-4 rounded-xl border border-red-100 text-sm font-medium">{error}</p>}
             <form onSubmit={handleSubmit}>
-                <div className="mb-4">
-                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">
-                        Admin Email:
+                <div className="mb-5">
+                    <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="email">
+                        Admin Email Address
                     </label>
                     <input
                         id="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full p-2.5 bg-white border border-gray-300 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Admin email address"
+                        className="w-full p-3 bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 transition-colors"
+                        placeholder="admin@portal.com"
                         required
                     />
                 </div>
                 <div className="mb-6">
-                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
-                        Password:
+                    <label className="block text-gray-700 text-sm font-semibold mb-2" htmlFor="password">
+                        Password
                     </label>
                     <input
                         id="password"
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full p-2.5 bg-white border border-gray-300 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Password"
+                        className="w-full p-3 bg-gray-50 border border-gray-200 text-gray-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 transition-colors"
+                        placeholder="••••••••"
                         required
                     />
+                </div>
+                <div className="flex items-center justify-between mb-8">
+                    <Link to="/admin/reset-password" className="font-medium text-sm text-brand-600 hover:text-brand-500 transition-colors">
+                        Forgot admin password?
+                    </Link>
                 </div>
                 <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-[#E2A051] hover:bg-[#ca9045] disabled:bg-gray-400 text-white font-bold py-3 px-4 rounded focus:outline-none transition-colors"
+                    className="w-full bg-slate-800 hover:bg-slate-900 disabled:bg-slate-400 text-white font-bold py-3.5 px-4 rounded-xl focus:outline-none focus:ring-4 focus:ring-slate-200 transition-all shadow-md hover:shadow-lg"
                 >
-                    {loading ? 'Signing in...' : 'Sign In'}
+                    {loading ? 'Authenticating...' : 'Sign in to Admin Dashboard'}
                 </button>
-                <p className="text-center mt-6">
-                    <Link to="/admin/reset-password" className="font-bold text-sm text-blue-500 hover:text-blue-800">
-                        Forgot password?
-                    </Link>
-                </p>
             </form>
         </AuthLayout>
     );
